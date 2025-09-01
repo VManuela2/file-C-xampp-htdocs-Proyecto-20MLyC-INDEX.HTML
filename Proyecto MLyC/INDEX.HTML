@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Casa Brillante — Joyas Artesanales</title>
+
+  <!-- Google Font (puedes cambiar) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Variables y reset --- */
+    :root{
+      --bg: #dbb6ee;
+      --card: #ffffff;
+      --accent: #5e0b6e; /* cobre/rosa dorado */
+      --accent-2: #50055a;
+      --muted: #692081;
+      --glass: #b57edc;
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(20,20,20,0.08);
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#fff0ff 0%, var(--bg) 100%);
+      color:var(--accent-2);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    img{max-width:100%;display:block}
+
+    /* --- Layout --- */
+    .container{
+      width: min(1150px, 94%);
+      margin: 0 auto;
+    }
+
+    header{
+      background: transparent;
+      padding: 18px 0;
+      position: sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:var(--accent-2);
+    }
+    .logo{
+      width:52px;
+      height:52px;
+      border-radius:12px;
+      background: linear-gradient(135deg, #fff0ff, var(--accent));
+      display:grid;
+      place-items:center;
+      box-shadow: var(--shadow);
+      font-weight:700;
+      color:#fff0ff;
+    }
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
+    nav a{
+      color:var(--accent-2);
+      text-decoration:none;
+      font-weight:500;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav a:hover{background:var(--glass)}
+
+    /* Mobile menu button */
+    .menu-btn{
+      display:none;
+      background:none;
+      border:0;
+      font-size:20px;
+    }
+
+    /* --- Hero --- */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding: 28px 0 48px;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(248, 231, 252, 0.9), var(--card));
+      padding:38px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow{color:var(--muted); font-weight:600; font-size:13px}
+    h1{
+      margin:12px 0 8px;
+      font-size:32px;
+      line-height:1.05;
+    }
+    p.lead{color:var(--muted); margin-bottom:18px}
+    .cta-group{display:flex; gap:12px; margin-top:8px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:0;
+      padding:12px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+      box-shadow: 0 6px 18px rgba(184,139,111,0.18);
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--accent-2);
+      border:1px solid rgba(43,43,43,0.06);
+    }
+
+    .hero-image{
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-image img{height:100%; object-fit:cover; width:100%; display:block}
+
+    /* --- Filters + Grid --- */
+    .filters{
+      display:flex;
+      gap:12px;
+      margin:18px 0;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .chip{
+      padding:8px 12px;
+      border-radius:999px;
+      background:white;
+      border:1px solid rgba(0,0,0,0.04);
+      font-weight:600;
+      cursor:pointer;
+    }
+    .chip[data-active="true"]{background:var(--accent); color:white; border-color:transparent}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:20px;
+      margin-bottom:40px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    .card:hover{transform:translateY(-6px)}
+    .card-media{
+      height:220px;
+      background:linear-gradient(180deg, #f2ece8, #efe7e2);
+      display:grid;
+      place-items:center;
+    }
+    .card-media img{width:85%; height:85%; object-fit:contain}
+    .card-body{padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1}
+    .product-title{font-weight:700; font-size:16px}
+    .product-desc{color:var(--muted); font-size:13px}
+    .price-row{display:flex; justify-content:space-between; align-items:center; margin-top:auto}
+    .price{font-weight:700; font-size:18px; color:var(--accent-2)}
+    .add-btn{background:linear-gradient(90deg,var(--accent), #B185DB); color:white; padding:10px 12px; border-radius:10px; border:0; cursor:pointer}
+
+    /* --- Footer --- */
+    footer{
+      padding:28px 0;
+      color:var(--muted);
+      border-top:1px solid rgba(10,10,10,0.03);
+    }
+    .foot-grid{display:flex; justify-content:space-between; gap:24px; align-items:center; flex-wrap:wrap}
+
+    /* --- Contact form --- */
+    .contact{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:18px;
+    }
+    .form{
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+    }
+    label{display:block; font-size:13px; margin-bottom:6px}
+    input, textarea, select{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid rgba(10,10,10,0.06);
+      font-size:14px;
+      margin-bottom:12px;
+    }
+    textarea{min-height:120px; resize:vertical}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns: 1fr; text-align:center}
+      .hero-card{order:2}
+      .hero-image{order:1}
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      nav ul{display:none}
+      .menu-btn{display:inline-block}
+      .grid{grid-template-columns:1fr}
+      .card-media{height:200px}
+    }
+
+    /* Mobile nav opened */
+    .mobile-nav{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      z-index:60;
+      align-items:center;
+      justify-content:center;
+    }
+    .mobile-nav.active{display:flex}
+    .mobile-nav .panel{
+      background:white;
+      width:90%;
+      max-width:320px;
+      padding:20px;
+      border-radius:12px;
+    }
+    .mobile-nav a{display:block; padding:10px 0; color:var(--accent-2)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Barra de navegación">
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">MLyC</div>
+        <div>
+          <div style="font-weight:700">MLyC</div>
+          <div style="font-size:12px;color:var(--muted)">Moda,Lujo y Creatividad</div>
+        </div>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#coleccion">Colección</a></li>
+          <li><a href="#sobre-nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn btn-ghost" title="Buscar">🔍</button>
+        <button class="btn btn-primary">Tienda</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú móvil">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <p class="eyebrow">Nueva colección</p>
+        <h1 id="hero-title">Cada pieza, un pedacito de corazón</h1>
+        <p class="lead">Accesorios personalizados a tu gusto, hechos con delicadeza, atencion y mucha dedicación.</p>
+
+        <div class="cta-group">
+          <button class="btn btn-primary" onclick="document.querySelector('#coleccion').scrollIntoView({behavior:'smooth'})">Ver colección</button>
+          <button class="btn btn-ghost" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Contacto / pedidos</button>
+        </div>
+
+        <div style="margin-top:18px; color:var(--muted); font-size:13px">
+          <strong>Envíos:</strong> Nacionales • <strong>Devoluciones:</strong> 5 días (Solo por errores de fabrica.)
+        </div>
+      </div>
+
+      <div class="hero-image" aria-hidden="true">
+        <!-- Imagen representativa: usa tu propia imagen reemplazando el src -->
+        <img src="MLyC.png">
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section id="coleccion" aria-label="colección">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px">
+        <h2 style="margin:0">Colección destacada</h2>
+        <div style="color:var(--muted); font-size:14px">Mostrando 9 productos</div>
+      </div>
+
+      <div class="filters" role="toolbar" aria-label="Filtros de productos">
+        <button class="chip" data-filter="all" data-active="true" onclick="filterBy(event)">Todo</button>
+        <button class="chip" data-filter="anillos" onclick="filterBy(event)">Anillos</button>
+        <button class="chip" data-filter="collares" onclick="filterBy(event)">Collares</button>
+        <button class="chip" data-filter="aretes" onclick="filterBy(event)">Aretes</button>
+        <button class="chip" data-filter="llaveros" onclick="filterBy(event)">Llaveros</button>
+        <button class="chip" data-filter="combos" onclick="filterBy(event)">Combos</button>
+
+        </button>
+      </div>
+
+      <!-- GRID DE PRODUCTOS -->
+      <div class="grid" id="productGrid" aria-live="polite">
+        <!-- Producto ejemplo (repite/modifica según necesites) -->
+        <article class="card" data-category="anillos">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Anillo+Perla" alt="Anillo con perla natural">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Anillo Perla Luna</div>
+            <div class="product-desc">Plata 925, perla cultivada. Ideal para look elegante.</div>
+            <div class="price-row">
+              <div class="price">$120.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="collares">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Collar+Oro+Rosado" alt="Collar en baño oro rosado">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Collar Aurora</div>
+            <div class="product-desc">Cadena fina con medallón en baño de oro rosado.</div>
+            <div class="price-row">
+              <div class="price">$180.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="aretes">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Aretes+Gota" alt="Aretes gota de cristal">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Aretes Gota</div>
+            <div class="product-desc">Diseño minimalista con cristal tallado.</div>
+            <div class="price-row">
+              <div class="price">$75.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="gemas">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Anillo+Rubi" alt="Anillo con rubí natural">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Anillo Rubí</div>
+            <div class="product-desc">Rubí auténtico en montura de plata.</div>
+            <div class="price-row">
+              <div class="price">$320.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="collares">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Collar+Minimal" alt="Collar minimalista en plata">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Collar Minimal</div>
+            <div class="product-desc">Cadena corta en plata 925, ligera y elegante.</div>
+            <div class="price-row">
+              <div class="price">$95.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="aretes">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Aretes+Luna" alt="Aretes luna pequeña">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Aretes Luna</div>
+            <div class="product-desc">Pequeños, cómodos y con baño dorado.</div>
+            <div class="price-row">
+              <div class="price">$65.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="anillos">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Anillo+Trenza" alt="Anillo trenzado de plata">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Anillo Trenza</div>
+            <div class="product-desc">Acabado artesanal con textura única.</div>
+            <div class="price-row">
+              <div class="price">$110.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="gemas">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Pendientes+Esmeralda" alt="Pendientes con esmeralda">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Pendientes Esmeralda</div>
+            <div class="product-desc">Piedra natural tallada, diseño clásico.</div>
+            <div class="price-row">
+              <div class="price">$420.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="collares">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/360x240?text=Collar+Mar" alt="Collar con concha y detalle">
+          </div>
+          <div class="card-body">
+            <div class="product-title">Collar Mar</div>
+            <div class="product-desc">Inspirado en formas marinas y texturas naturales.</div>
+            <div class="price-row">
+              <div class="price">$140.000</div>
+              <button class="add-btn" onclick="openQuickView(this)">Ver</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Contact + Sobre -->
+      <div class="contact" id="contacto" aria-labelledby="contacto-title">
+        <section class="form" aria-labelledby="contacto-title">
+          <h3 id="contacto-title">Contacto / Pedidos</h3>
+          <p style="color:var(--muted); margin-top:4px">Escríbenos para pedidos personalizados, cotizaciones o colaboraciones.</p>
+
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" required placeholder="Tu nombre completo">
+
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" name="email" required placeholder="correo@ejemplo.com">
+
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" required placeholder="Hola! Quiero información sobre..."></textarea>
+
+            <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+          </form>
+        </section>
+
+        <aside style="padding:18px; align-self:start">
+          <div style="background:var(--card); padding:16px; border-radius:12px; box-shadow:var(--shadow)">
+            <h4 style="margin-top:0">Horario</h4>
+            <div style="color:var(--muted)">Lun - Vie: 9:00am - 8:00pm <br>Sáb: 10:00am - 3:00pm </div>
+            <hr style="margin:12px 0; border:none; border-top:1px solid rgba(0,0,0,0.04)">
+            <div style="font-weight:700">Cel: +57 300 000 0000</div>
+            <div style="color:var(--muted); font-size:13px">Bogotá, Colombia</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sobre nosotros breve -->
+    <section id="sobre-nosotros" style="margin:34px 0">
+      <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap">
+        <div style="flex:1; min-width:220px">
+          <h3>Nosotros</h3>
+          <p style="color:var(--muted)">MLyC tiene como objetivo ofrecer accesorios de bisuteria creativos y personalizados, que le permitan a nuestros clientes expresar su estilo personal, realzar su imagen y acceder a productos de moda sin necesidad de realizar grandes inversiones.</p>
+        </div>
+        <div style="width:320px; border-radius:12px; overflow:hidden; box-shadow:var(--shadow)">
+          <img src="https://images.unsplash.com/photo-1520975687972-2c33a99a6a2b?q=80&w=900&auto=format&fit=crop" alt="Manos trabajando joyería artesanal">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-grid">
+      <div style="display:flex; gap:16px; align-items:center">
+        <div class="logo" style="width:44px; height:44px; font-size:14px">MLyC</div>
+        <div>
+          <div style="font-weight:700"> MLyC</div>
+          <div style="font-size:13px; color:var(--muted)">Hecho con amor • Política de privacidad</div>
+        </div>
+      </div>
+
+      <nav aria-label="Información legal" style="color:var(--muted)">
+        <a href="#" style="text-decoration:none; color:inherit; margin-right:12px">Términos</a>
+        <a href="#" style="text-decoration:none; color:inherit">FAQ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Mobile nav panel -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-hidden="true">
+    <div class="panel" role="document">
+      <button style="float:right;border:0;background:none;font-size:18px" onclick="toggleMobileNav()">✕</button>
+      <h3 style="margin-top:6px">Menú</h3>
+      <a href="#coleccion" onclick="toggleMobileNav()">Colección</a>
+      <a href="#sobre-nosotros" onclick="toggleMobileNav()">Nosotros</a>
+      <a href="#contacto" onclick="toggleMobileNav()">Contacto</a>
+    </div>
+  </div>
+
+  <script>
+    // --- Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', toggleMobileNav);
+    function toggleMobileNav(){
+      mobileNav.classList.toggle('active');
+      const open = mobileNav.classList.contains('active');
+      mobileNav.setAttribute('aria-hidden', !open);
+    }
+
+    // --- Filtros simples (sin recarga)
+    function filterBy(e){
+      const btn = e.currentTarget;
+      const filter = btn.dataset.filter;
+      // activar chip visual
+      document.querySelectorAll('.chip').forEach(c => c.dataset.active = 'false');
+      btn.dataset.active = 'true';
+      // mostrar/ocultar productos
+      document.querySelectorAll('#productGrid .card').forEach(card=>{
+        const cat = card.dataset.category;
+        if(filter === 'all' || cat === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // --- Quick view (puede ampliarse) ---
+    function openQuickView(button){
+      const card = button.closest('.card');
+      const title = card.querySelector('.product-title').innerText;
+      const price = card.querySelector('.price').innerText;
+      const img = card.querySelector('.card-media img').src;
+      // Simple modal: usar alert por simplicidad
+      const msg = `${title}\nPrecio: ${price}\n\n(Esto es un ejemplo. Aquí puedes abrir un modal con más detalles y opción de añadir al carrito.)`;
+      alert(msg);
+    }
+
+    // --- Form submit (simulado) ---
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+      // En producción aquí harías fetch() a tu servidor o API
+      alert('Gracias, ' + name + '. Tu mensaje fue enviado.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
